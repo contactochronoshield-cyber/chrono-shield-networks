@@ -26,3 +26,79 @@ h1{font-size:clamp(48px,6.8vw,83px);line-height:1.04;letter-spacing:-4px;font-we
 @media(max-width:950px){.hero-art{right:-150px;opacity:.45}.capability-grid,.product-grid{grid-template-columns:repeat(2,1fr)}.company-section,.global-inner{gap:40px}.leadership{gap:35px}.ecosystem-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.announcement{font-size:8px;letter-spacing:1px}.site-header{height:70px;padding:0 18px}.menu-toggle{display:block;background:transparent;border:1px solid var(--line);border-radius:4px;color:white;padding:7px 12px;font-size:20px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#091827;padding:20px;flex-direction:column;align-items:stretch;gap:18px;border-bottom:1px solid var(--line)}.nav-links.open{display:flex}.nav-button{text-align:center}.brand{font-size:10px}.brand-mark{width:36px;height:36px}.hero{min-height:690px;padding:85px 20px 60px}.hero-art{right:-235px;top:180px;opacity:.2}.hero-copy{max-width:100%}h1{font-size:clamp(43px,12vw,66px);letter-spacing:-2.7px}.hero-lead{font-size:14px}.hero-meta{font-size:8px;gap:12px;flex-wrap:wrap;margin-top:42px}.hero-bottomline{left:20px;right:20px;font-size:8px}.trust-strip{gap:14px;font-size:8px}.section{padding:78px 20px}.company-section,.leadership,.global-inner,.research-layout{grid-template-columns:1fr;gap:28px}.company-copy{padding-top:0}.leadership{padding:55px 20px}.leadership-visual{height:230px}.capability-grid,.product-grid,.contact-cards{grid-template-columns:1fr}.cap-feature{min-height:0}.cap-card{min-height:0}.cap-card ul{columns:2}.section-inner{padding-top:78px;padding-bottom:78px}.ecosystem-card{grid-template-columns:75px 1fr;gap:15px;padding:17px}.institution-logo{height:70px}.footer-bottom{flex-direction:column;gap:8px;text-align:center}.contact-section{padding:80px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+/* Institutional ecosystem — Chrono Shield Networks */
+.institutional-ecosystem {
+  position: relative;
+  padding: clamp(4rem, 8vw, 7rem) 1.25rem;
+  border-top: 1px solid rgba(125, 180, 205, .16);
+  background: linear-gradient(180deg, #071421 0%, #091a2a 100%);
+}
+.institutional-inner { width: min(1120px, 100%); margin: 0 auto; }
+.institutional-ecosystem .section-eyebrow,
+.institutional-country {
+  color: #63cce4;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.institutional-ecosystem h2 {
+  max-width: 780px;
+  margin: 1rem 0;
+  color: #f4f8fc;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  line-height: 1.08;
+}
+.institutional-intro {
+  max-width: 760px;
+  margin: 0 0 2.5rem;
+  color: #aabac8;
+  line-height: 1.8;
+}
+.institutional-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.institutional-card {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid rgba(130, 185, 210, .2);
+  border-radius: 14px;
+  background: rgba(12, 31, 47, .82);
+}
+.institutional-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 112px;
+  padding: .75rem;
+  border-radius: 8px;
+}
+.institutional-logo img { display: block; width: 100%; height: auto; max-height: 100px; object-fit: contain; }
+.sena-logo-wrap { background: #071421; }
+.estonia-logo-wrap { background: #fff; }
+.institutional-copy h3 { margin: .5rem 0; color: #f4f8fc; font-size: 1.2rem; }
+.institutional-copy p { margin: 0; color: #aabac8; font-size: .94rem; line-height: 1.7; }
+.institutional-disclaimer {
+  max-width: 900px;
+  margin: 1.5rem 0 0;
+  color: #8497a8;
+  font-size: .78rem;
+  line-height: 1.65;
+}
+@media (max-width: 720px) {
+  .institutional-grid { grid-template-columns: 1fr; }
+  .institutional-card { grid-template-columns: 104px 1fr; gap: 1rem; padding: 1rem; }
+  .institutional-logo { min-height: 90px; }
+  .institutional-logo img { max-height: 82px; }
+}
+@media (max-width: 380px) {
+  .institutional-card { grid-template-columns: 1fr; }
+  .institutional-logo { max-width: 170px; width: 100%; }
+}
