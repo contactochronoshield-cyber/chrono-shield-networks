@@ -102,3 +102,84 @@ h1{font-size:clamp(48px,6.8vw,83px);line-height:1.04;letter-spacing:-4px;font-we
   .institutional-card { grid-template-columns: 1fr; }
   .institutional-logo { max-width: 170px; width: 100%; }
 }
+
+
+/* CHRONO LIGHT REFINEMENT — 2026 */
+:root {
+  --bg: #f3f6f8;
+  --panel: #ffffff;
+  --panel2: #eaf0f4;
+  --line: rgba(28, 57, 82, .14);
+  --white: #172b3d;
+  --muted: #586b7d;
+  --blue: #176fd1;
+  --cyan: #078ba5;
+}
+body { background: #f3f6f8; color: #172b3d; }
+.announcement { background: #e8eef2; color: #52687a; border-color: #d8e1e8; }
+.site-header { background: rgba(248,250,252,.94); border-color: #dce4ea; }
+.brand { color: #172b3d; }
+.nav-links { color: #334c60; }
+.nav-button { border-color: #c4d3df; }
+.hero { background: #f3f6f8; }
+.hero-grid { background-image: linear-gradient(rgba(38,111,157,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(38,111,157,.055) 1px,transparent 1px); }
+.kicker,.eyebrow { color: #54738d; }
+.hero-overline { color: #60788c; }
+h1,h2,h3 { color: #172b3d; }
+h1 em,h2 em { background-image: linear-gradient(100deg,#176fd1,#078ba5 75%); }
+.hero-lead { color: #526779; }
+.btn { border-color: #c4d3df; color: #1d3850; }
+.btn-primary { color: #fff; background: linear-gradient(110deg,#176fd1,#078ba5); }
+.btn-ghost { background: #fff; }
+.hero-meta { color: #617b91; }
+.hero-bottomline { border-color: #d7e1e8; color: #60788c; }
+.trust-strip { background: #e9eff3; color: #526c81; border-color: #d8e2e9; }
+.company-copy { color: #586b7d; }
+.company-copy .large-copy { color: #263e52; }
+.leadership { background: #eaf0f4; border-color: #d8e2e9; }
+.leadership-visual { height: 440px; background: #e2e9ee; border: 1px solid #d1dce4; }
+.leadership-visual:before,.leadership-visual:after { display: none; }
+.leadership-visual img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center bottom; }
+.leadership-caption { left: 0; right: 0; bottom: 0; padding: 14px 18px; color: #fff; background: linear-gradient(transparent,rgba(13,31,48,.82)); }
+.leadership-copy>p:not(.eyebrow):not(.role) { color: #526779; line-height: 1.8; margin-top: 13px; }
+.role { color: #078ba5; }
+.leadership-tags span { border-color: #c6d5df; color: #38546b; }
+.cap-card { background: #fff; border-color: #dce5eb; }
+.cap-card p,.product-card p,.ecosystem-card p { color: #586b7d; }
+.cap-card ul { color: #435b70; }
+.product-section { background: #eaf0f4; border-color: #d8e2e9; }
+.product-card { background: #fff; border-color: #dce5eb; }
+.product-index { color: rgba(23,43,61,.08); }
+.research-layout>p { color: #40586d; }
+.research-list { border-color: #d5e0e7; }
+.research-list span { border-color: #d5e0e7; color: #176fd1; }
+.research-list b { color: #263e52; }
+.global-section { background: #e9eff3; border-color: #d7e1e8; }
+.global-inner>div:first-child>p:last-child { color: #586b7d; }
+.global-facts { border-color: #cbd8e1; }
+.global-facts div { border-color: #cbd8e1; }
+.global-facts strong { color: #1c3a54; }
+.global-facts span { color: #586f82; }
+.ecosystem-card { background: #fff; border-color: #dce5eb; }
+.ecosystem-card p { font-size: 12px; line-height: 1.7; }
+.institution-logo { background: #fff !important; border: 1px solid #e0e7ec; padding: 10px; }
+.institution-logo img { display: block; width: 100%; height: 100%; max-height: 84px; object-fit: contain; }
+.estonia-logo { background: #fff !important; }
+.ecosystem-note { margin-top: 18px; color: #6b7e8e; font-size: 11px; line-height: 1.7; }
+.principles-section { background: #eaf0f4; border-color: #d8e2e9; }
+.principle-tags span { border-color: #c8d6e0; color: #435b70; }
+.contact-section { background: #f3f6f8; border-color: #d8e2e9; }
+.contact-glow { background: radial-gradient(ellipse,#176fd11c,transparent 70%); }
+.contact-content>p:not(.eyebrow) { color: #586b7d; }
+.contact-cards a { background: #fff; border-color: #d8e2e9; }
+.contact-cards small { color: #607b91; }
+.contact-cards strong { color: #20394f; }
+.contact-location { color: #60788c !important; }
+.footer { background: #e8eef2; border-color: #d5e0e7; }
+.footer-main p,.footer-links { color: #52687a; }
+.footer-bottom { border-color: #d1dce4; color: #647b8e; }
+@media (max-width: 720px) {
+  .leadership { background: #eaf0f4; }
+  .leadership-visual { height: min(112vw, 430px); }
+  .leadership-visual img { object-fit: contain; }
+}
