@@ -183,3 +183,108 @@ h1 em,h2 em { background-image: linear-gradient(100deg,#176fd1,#078ba5 75%); }
   .leadership-visual { height: min(112vw, 430px); }
   .leadership-visual img { object-fit: contain; }
 }
+
+
+/* CHRONO CORPORATE INFORMATION 2026 */
+.chrono-corporate {
+  background: #f3f6f8;
+  color: #172b3d;
+}
+.chrono-corporate .section-inner { max-width: 1220px; }
+.chrono-corporate-intro {
+  max-width: 680px;
+  color: #617487;
+  line-height: 1.8;
+  margin: 18px 0 34px;
+}
+.chrono-corporate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.chrono-info-card {
+  padding: 28px;
+  border: 1px solid #dce5eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #243b50;
+}
+.chrono-card-label {
+  display: block;
+  color: #168cff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+.chrono-info-card h3, .chrono-community h3 {
+  color: #172b3d;
+  margin: 0 0 18px;
+}
+.chrono-info-card p {
+  color: #53697d;
+  line-height: 1.75;
+  font-size: 14px;
+}
+.chrono-legal-note {
+  border-top: 1px solid #e5ebef;
+  padding-top: 14px;
+  font-size: 12px !important;
+}
+.chrono-team-number {
+  font-size: 58px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #168cff;
+  margin: 12px 0;
+}
+.chrono-team-card { margin-top: 18px; }
+.chrono-people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.chrono-people a {
+  display: block;
+  padding: 16px;
+  border: 1px solid #e1e9ef;
+  border-radius: 10px;
+  color: #172b3d;
+  text-decoration: none;
+  font-weight: 700;
+}
+.chrono-people a span {
+  display: block;
+  margin-top: 8px;
+  color: #168cff;
+  font-size: 11px;
+}
+.chrono-community {
+  margin-top: 18px;
+  padding: 28px;
+  border-radius: 14px;
+  background: #eaf2f8;
+}
+.chrono-community p { color: #53697d; line-height: 1.7; }
+.chrono-community-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chrono-community-tags span,
+.chrono-community-tags a {
+  padding: 10px 15px;
+  border: 1px solid #d4e1eb;
+  border-radius: 30px;
+  color: #1768a8;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media(max-width:700px) {
+  .chrono-corporate-grid, .chrono-people {
+    grid-template-columns: 1fr;
+  }
+  .chrono-info-card, .chrono-community { padding: 21px; }
+}
