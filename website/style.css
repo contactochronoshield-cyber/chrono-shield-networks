@@ -323,3 +323,67 @@ h1 em,h2 em { background-image: linear-gradient(100deg,#176fd1,#078ba5 75%); }
     max-height: 72px;
   }
 }
+
+
+/* CHRONO INFRASTRUCTURE PAGE */
+.infra-page{overflow:hidden}
+.infra-hero{max-width:var(--max);margin:auto;padding:110px 25px 90px}
+.infra-hero h1{margin-top:20px}
+.infra-hero>p:not(.eyebrow){max-width:700px;color:var(--muted);font-size:16px;margin:24px 0 28px}
+.infra-link{display:inline-block;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:1.2px;border-bottom:1px solid var(--cyan);padding:9px 0}
+.infra-feature{max-width:var(--max);margin:auto;padding:75px 25px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;border-top:1px solid var(--line)}
+.infra-copy h2,.infra-contact h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(34px,4.5vw,53px);line-height:1.12;letter-spacing:-2px;font-weight:500;margin:15px 0 22px}
+.infra-copy>p:not(.eyebrow){color:var(--muted);font-size:14px}
+.infra-copy ul{margin:20px 0 18px 19px;color:#c4d3e1;font-size:13px}
+.infra-copy li{padding:5px 0}
+.infra-note{font-size:11px!important;color:#829bb3!important;border-left:2px solid var(--cyan);padding-left:13px;margin-top:20px}
+.infra-visual{margin:0;padding:12px;background:#0c1b2c;border:1px solid var(--line);min-width:0}
+.infra-visual img{display:block;width:100%;height:auto;max-height:650px;object-fit:contain;object-position:center}
+.infra-visual figcaption{font-size:9px;letter-spacing:1.5px;color:#86a9c8;padding:12px 5px 3px}
+.infra-ecosystem{background:#091624;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:85px max(25px,calc((100% - var(--max))/2))}
+.infra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:35px}
+.infra-grid article{padding:26px;background:linear-gradient(145deg,#102239,#0b1726);border:1px solid var(--line)}
+.infra-grid article>span{font-size:9px;letter-spacing:1.5px;color:#78bfe3;font-weight:700}
+.infra-grid h3{font-size:21px;font-weight:500;margin:13px 0 8px}
+.infra-grid p{font-size:13px;color:var(--muted)}
+.infra-closing{margin-top:28px;color:#b8cada;font-size:14px;max-width:800px}
+.infra-contact{text-align:center;padding:90px 22px}
+.infra-contact h2{margin:18px 0}
+.infra-contact>p:not(.eyebrow){color:var(--muted);font-size:14px;margin:0 auto 25px;max-width:600px}
+@media(max-width:700px){
+ .infra-hero{padding:75px 20px 60px}
+ .infra-feature{grid-template-columns:1fr;gap:26px;padding:60px 20px}
+ .infra-grid{grid-template-columns:1fr}
+ .infra-ecosystem{padding:65px 20px}
+ .infra-contact{padding:70px 20px}
+}
+
+
+/* CONTRASTE Y LEGIBILIDAD - INFRAESTRUCTURA */
+.infra-ecosystem .infra-grid > * {
+  background: #102536;
+  border: 1px solid #29465b;
+}
+
+.infra-ecosystem .infra-grid h3 {
+  color: #f2f7fb;
+}
+
+.infra-ecosystem .infra-grid p,
+.infra-ecosystem .infra-grid li,
+.infra-ecosystem .infra-grid span {
+  color: #c7d6e2;
+}
+
+.infra-copy p,
+.infra-copy li {
+  color: #334b5d;
+}
+
+.infra-note {
+  color: #334b5d;
+}
+
+.infra-copy li::marker {
+  color: #087eaa;
+}
