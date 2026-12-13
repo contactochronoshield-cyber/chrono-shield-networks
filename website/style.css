@@ -387,3 +387,23 @@ h1 em,h2 em { background-image: linear-gradient(100deg,#176fd1,#078ba5 75%); }
 .infra-copy li::marker {
   color: #087eaa;
 }
+
+
+/* CODERIC — GitHub Technology Collaboration */
+.ecosystem-card .coderic-logo {
+  flex-direction: column;
+  gap: 9px;
+  color: #173b56;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.ecosystem-card .coderic-logo small {
+  color: #087da5;
+  font-size: 8px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
