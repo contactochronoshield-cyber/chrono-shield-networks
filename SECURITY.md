@@ -1,15 +1,19 @@
-# Security Policy
+# Política de seguridad
 
-Chrono Shield Systems takes security seriously.
+## Cómo reportar una vulnerabilidad
 
-If you discover a security vulnerability affecting a Chrono Shield project, please report it privately.
+Por favor **no abras un Issue público** para vulnerabilidades.
 
-## Reporting
+Usa el reporte privado de GitHub: pestaña **Security → Report a vulnerability** de este repositorio.
 
-Email: contactochronoshield@gmail.com
+Incluye:
 
-Please do not publish passwords, private keys, API tokens or confidential infrastructure information in public issues.
+- Descripción del problema y su impacto.
+- Pasos para reproducirlo.
+- Versión o commit afectado.
 
-## Responsible Disclosure
+## Qué esperar
 
-We encourage responsible disclosure and coordinated vulnerability reporting.
+- Confirmaremos la recepción de tu reporte.
+- Te mantendremos al tanto del avance de la corrección.
+- Daremos crédito a quien reporte, si así lo desea.

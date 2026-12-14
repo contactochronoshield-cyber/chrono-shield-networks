@@ -27,3 +27,8 @@ Thumbs.db
 
 .vscode/
 .idea/
+README.backup.*
+README.legacy.*
+README.previous.*
+README.md.backup-*
+*.before-*

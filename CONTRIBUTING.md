@@ -1,15 +1,20 @@
-# Contributing
+# Guía de contribución
 
-Chrono Shield Networks supports responsible collaboration around appropriate Open Source components and public technical projects.
+¡Gracias por tu interés en Chrono Shield Networks!
 
-Before contributing:
+## Cómo contribuir
 
-1. Review the repository documentation.
-2. Do not submit credentials or secrets.
-3. Do not submit proprietary material without authorization.
-4. Clearly document technical changes.
-5. Follow the applicable license.
+1. Abre un Issue describiendo el cambio o el problema antes de empezar.
+2. Haz un fork y crea una rama con un nombre claro (`fix/...`, `feat/...`, `docs/...`).
+3. Haz commits pequeños y con mensajes descriptivos.
+4. Abre un Pull Request explicando qué cambia y por qué.
 
-## Security
+## Principios del proyecto
 
-Never commit passwords, API keys, private keys, authentication tokens or customer credentials.
+- Soberanía: sin dependencias de servicios externos innecesarios.
+- Seguridad primero: nunca subas credenciales, tokens ni llaves.
+- Documenta lo que agregues.
+
+## Seguridad
+
+Las vulnerabilidades se reportan en privado. Ver [SECURITY.md](SECURITY.md).
