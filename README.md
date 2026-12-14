@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/digital-rights/chrono-shield-banner.jpg" alt="Chrono Shield Networks" width="100%">
+<img src="assets/brand/chrono-shield-networks.png" alt="Chrono Shield Networks" width="100%">
 
 # CHRONO SHIELD NETWORKS
 
