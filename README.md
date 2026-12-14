@@ -22,7 +22,8 @@
   <a href="#qué-hacemos">Qué hacemos</a> ·
   <a href="#redes-mesh">Mesh</a> ·
   <a href="#chrono-shield-onion">Onion</a> ·
-  <a href="#laboratorio-de-red-ps4">Laboratorio PS4</a> ·
+  <a href="#consolas-de-videojuegos-en-redes-privadas">Consolas</a> ·
+  <a href="#visión-conectividad-en-movilidad">Movilidad</a> ·
   <a href="CONTRIBUTING.md">Contribuir</a> ·
   <a href="SECURITY.md">Seguridad</a>
 </p>
@@ -65,26 +66,33 @@ Redes malladas de nodos interconectados con enrutamiento dinámico y cifrado. Si
 ## Chrono Shield Onion
 
 <p align="center">
-  <img src="assets/onion.svg" alt="Chrono Shield Onion" width="100%">
+  <img src="assets/onion-dashboard.jpg" alt="Panel de Chrono Shield Onion" width="420">
 </p>
 
-Backend mesh con mTLS, warrant canary y detección de anomalías, organizado en capas para proteger el tráfico y mantener la transparencia.
+Panel operativo en vivo de la red mesh de Chrono Shield Onion: nodos bootstrap y móviles, cifrado AES-256-GCM por capa y telemetría de disponibilidad en tiempo real.
 
-## Laboratorio de red PS4
+## Consolas de videojuegos en redes privadas
 
 <p align="center">
-  <img src="assets/ps4-infraestructura.jpg" alt="Diagrama del laboratorio de red PS4" width="100%">
+  <img src="assets/consolas-redes-privadas.svg" alt="Consolas de videojuegos en redes privadas" width="100%">
 </p>
 
-Diagrama de un laboratorio de pruebas con una consola PS4 propia como endpoint. Qué muestra:
+Una consola (PlayStation, Xbox, Switch) es un dispositivo de red como cualquier otro, y también se beneficia de estar detrás de tu propia infraestructura soberana:
 
-1. **Endpoint (PS4):** la consola usa un DNS personalizado, así que sus consultas de dominio pasan por nuestra infraestructura en vez de ir directo a internet.
-2. **`CHRONO_DNS_CORE` (dnsmasq):** intercepta dominios específicos (como los de manuales y actualizaciones de PlayStation) y deja pasar el resto del tráfico hacia internet.
-3. **`CHRONO_WEB_HOST` (Flask):** servidor local que recibe lo interceptado y sirve un panel, una simulación del manual de usuario y contenido de prueba.
-4. **`CHRONO_LOG_SERVER` (Python):** registra y audita el tráfico en tiempo real.
-5. **Servicios de emulación:** simulación de multijugador LAN y matchmaking local.
+- **DNS privado y filtrado:** tú decides qué dominios se resuelven. Puedes bloquear rastreo y publicidad, y cachear actualizaciones localmente para que no vuelvan a descargarse desde cero.
+- **VPN / Mesh para jugar a distancia:** conecta con amigos como si estuvieran en la misma LAN, aunque cada uno esté en su propia casa, con rutas privadas y baja latencia.
+- **Auditoría de tráfico:** ves qué conecta tu consola y con quién, con alertas si algo se comporta de forma anómala. Útil también para control parental.
+- **Soberanía de datos:** nada queda en manos de un proveedor externo; tú controlas los registros.
 
-> **Alcance:** es investigación y pruebas sobre hardware propio, y sirve para estudiar cómo se comporta el tráfico de un dispositivo cuando controlas el DNS. No es un producto y no está dirigido a terceros.
+No se trata de piratería ni de jailbreak: es poner tu consola detrás de tu propia red privada, igual que harías con cualquier otro dispositivo de tu casa.
+
+## Visión: conectividad en movilidad
+
+<p align="center">
+  <img src="assets/transporte-publico.jpg" alt="Chrono Shield Networks en el transporte público" width="100%">
+</p>
+
+Parte de la visión de Chrono Shield Networks es llevar telecomunicaciones soberanas también a la movilidad: conectividad, telemetría y redes privadas embebidas en flotas de transporte público. Esta imagen representa esa visión; aún no es un servicio desplegado.
 
 ## Contribuir y comunidad
 
