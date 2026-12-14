@@ -1,3 +1,21 @@
+<div align="center">
+
+<img src="assets/digital-rights/chrono-shield-banner.jpg" alt="Chrono Shield Networks" width="100%">
+
+# CHRONO SHIELD NETWORKS
+
+**Telecommunications · Cybersecurity · Private Networks · Artificial Intelligence · Digital Infrastructure**
+
+Construimos. Probamos. Medimos. Mejoramos.
+
+[![GitHub stars](https://img.shields.io/github/stars/contactochronoshield-cyber/chrono-shield-networks?style=for-the-badge&logo=github)](https://github.com/contactochronoshield-cyber/chrono-shield-networks)
+[![GitHub commits](https://img.shields.io/github/commit-activity/m/contactochronoshield-cyber/chrono-shield-networks?style=for-the-badge)](https://github.com/contactochronoshield-cyber/chrono-shield-networks/commits/main)
+[![Website](https://img.shields.io/badge/Website-Visit-8A63D2?style=for-the-badge)](https://chronoshieldnetworks.com)
+
+</div>
+
+---
+
 # CHRONO SHIELD NETWORKS
 
 > **Infraestructura digital · Redes privadas · Redes Mesh avanzadas · Conectividad resiliente · Tecnología distribuida**
