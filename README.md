@@ -74,7 +74,7 @@ Panel operativo en vivo de la red mesh de Chrono Shield Onion: nodos bootstrap y
 ## Consolas de videojuegos en redes privadas
 
 <p align="center">
-  <img src="assets/consolas-redes-privadas.svg" alt="Consolas de videojuegos en redes privadas" width="100%">
+  <img src="assets/infraestructura-ps4.png" alt="Consolas de videojuegos en redes privadas" width="100%">
 </p>
 
 Una consola (PlayStation, Xbox, Switch) es un dispositivo de red como cualquier otro, y también se beneficia de estar detrás de tu propia infraestructura soberana:
