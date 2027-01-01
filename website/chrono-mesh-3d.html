@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chrono Mesh Node en 3D</title>
+<style>
+:root{--bg:#eef6fb;--tx:#08192b;--mu:#46617c;--li:#0a78c2;--st:#cfe6f5}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#04101f;--tx:#eef7ff;--mu:#9bb8d3;--li:#22d3ee;--st:#0b2a4a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{font-size:1.7rem;margin:0}p{margin:6px 0;color:var(--mu)}
+canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab;background:radial-gradient(circle at 50% 60%,var(--st),var(--bg) 70%)}
+nav{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:var(--tx);background:none;border:1px solid var(--li);border-radius:20px;padding:6px 14px}
+button[aria-pressed=true]{background:var(--li);color:var(--bg)}
+#info{min-height:3.2em;color:var(--tx)}
+ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>Chrono Mesh Node</h1>
+<p>Tu red, tus reglas. Arrastra para girarlo y toca una parte.</p>
+<canvas id="c" aria-label="Modelo 3D del Chrono Mesh Node"></canvas>
+<input id="z" type="range" min="70" max="160" value="100" aria-label="Acercar" style="width:100%">
+<nav id="n"></nav>
+<p id="info" aria-live="polite">Nodo de red privada: tu información se queda en tu propia red.</p>
+<ul>
+<li>Configuración simple</li>
+<li>Video tutorial incluido al comprar</li>
+<li>Soporte en español</li>
+</ul>
+</main>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d');
+let yaw=-.5,pit=.55,zoom=1,sel='',W=0,drag=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const F=[],L=[];
+function face(p,col,part,base){F.push({p,col,part,base})}
+function box(x,y,z,w,h,d,col,part,base){
+ const v=[];for(const a of[0,1])for(const b of[0,1])for(const e of[0,1])v.push([x+(a-.5)*w,y+b*h,z+(e-.5)*d]);
+ for(const q of[[0,1,3,2],[4,6,7,5],[2,3,7,6],[0,4,5,1],[1,5,7,3],[0,2,6,4]])face(q.map(i=>v[i]),col,part,base)}
+function cyl(x,y,z,r1,r2,h,col,part,n=14){
+ const a=[],b=[];for(let i=0;i<n;i++){const t=i/n*6.283;a.push([x+Math.cos(t)*r1,y,z+Math.sin(t)*r1]);b.push([x+Math.cos(t)*r2,y+h,z+Math.sin(t)*r2])}
+ for(let i=0;i<n;i++){const j=(i+1)%n;face([a[i],a[j],b[j],b[i]],col,part)}face(b,col,part)}
+function wire(pts,col){for(let i=0;i<pts.length-1;i++)L.push({p:[pts[i],pts[i+1]],col,part:'cables'})}
+box(0,-.25,0,6,.25,5,'#14804a','placa',1);
+box(-1.7,0,.9,1.6,.7,.7,'#1f5fd0','bornera');
+for(let i=0;i<4;i++)cyl(-2.24+i*.36,.7,.9,.11,.11,.04,'#c9d2dc','bornera',8);
+for(const q of[[-2.5,.2],[-1.9,-1],[-1,-1.4]]){cyl(q[0],0,q[1],.32,.32,.75,'#b8c1cc','condensadores');cyl(q[0],.75,q[1],.24,.24,.05,'#2b333d','condensadores')}
+box(-.7,0,-.4,1,.18,1,'#1a1f27','chip');box(1.4,0,.7,.9,.14,.35,'#1a1f27','chip');
+box(-.2,0,-2.1,1.4,.3,.4,'#e8e4d6','conectores');box(1.5,0,-2,1.2,.3,.4,'#e8e4d6','conectores');
+box(.4,0,0,.8,.2,.8,'#c99b2e','antena');cyl(.4,.2,0,.28,.28,.35,'#d9ab3a','antena',6);cyl(.4,.55,0,.38,.38,.55,'#e3b84a','antena');
+cyl(.4,1.1,0,.36,.34,.2,'#15171b','antena');cyl(.4,1.3,0,.34,.23,2.3,'#1b1e24','antena');cyl(.4,3.6,0,.23,.19,.35,'#1b1e24','antena');
+for(const[col,off]of[['#1c9c6b',0],['#f2f2f2',Math.PI]]){
+ const p=[];for(let i=0;i<=28;i++){const t=i/28,s=t*14+off;p.push([-1.7+t*3.9,.3+Math.cos(s)*.13,1.5+Math.sin(s)*.13-t*t*.6])}wire(p,col)}
+for(const[col,off]of[['#d6336c',0],['#f2f2f2',2.1],['#15171b',4.2]]){
+ const p=[];for(let i=0;i<=24;i++){const t=i/24,s=t*11+off;p.push([2.2+Math.sin(t*3.14)*.4+Math.cos(s)*.12,.3+Math.sin(s)*.12,.9-t*2.9])}wire(p,col)}
+function proj(v){
+ const x=v[0]*Math.cos(yaw)+v[2]*Math.sin(yaw),z=-v[0]*Math.sin(yaw)+v[2]*Math.cos(yaw),y=v[1]-1.2;
+ const yy=y*Math.cos(pit)-z*Math.sin(pit),zz=y*Math.sin(pit)+z*Math.cos(pit),k=W*1.6*zoom/(14-zz);
+ return[W/2+x*k,W/2-yy*k,zz,k]}
+function tono(h,f){const n=parseInt(h.slice(1),16);return'rgb('+[16,8,0].map(s=>Math.min(255,((n>>s)&255)*f|0))+')'}
+function draw(){
+ g.clearRect(0,0,W,W);
+ const items=[...F,...L].map(o=>{const q=o.p.map(proj);return{o,q,z:q.reduce((s,v)=>s+v[2],0)/q.length}});
+ items.sort((a,b)=>(b.o.base||0)-(a.o.base||0)||a.z-b.z);
+ let trazos=false;
+ for(const{o,q}of items){
+  if(!o.base&&!trazos){trazos=true;g.strokeStyle='#bfead0';g.lineWidth=1;g.globalAlpha=.45;
+   for(let i=0;i<9;i++){const a=proj([-2.8+i*.5,.01,1.7]),b=proj([-2.8+i*.5,.01,2.35]),d=proj([-2.8+i*.5+.4,.01,1.7]);g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(a[0],a[1]);g.lineTo(d[0],d[1]);g.stroke()}g.globalAlpha=1}
+  const on=sel===o.part;g.beginPath();q.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));
+  if(o.p.length===2){g.strokeStyle=on?'#ffd43b':o.col;g.lineWidth=q[0][3]*.14;g.lineCap='round';g.stroke();continue}
+  const[a,b,d]=o.p,u=[0,1,2].map(i=>b[i]-a[i]),w=[0,1,2].map(i=>d[i]-a[i]);
+  const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],m=Math.hypot(...n)||1;
+  const luz=.65+.55*Math.abs((n[0]*.4+n[1]*.8+n[2]*.45)/m);
+  g.closePath();g.fillStyle=tono(o.col,on&&o.part!=='placa'?luz*1.8:luz);g.fill();g.strokeStyle=on?'#ffd43b':g.fillStyle;g.lineWidth=on?1.5:.7;g.stroke()}
+ const t=proj([.4,2.3,0]);g.fillStyle='#fff';g.font='bold '+t[3]*.25+'px system-ui';g.textAlign='center';g.fillText('CH',t[0],t[1])}
+function size(){const d=Math.min(2,devicePixelRatio||1);W=c.clientWidth;c.width=c.height=W*d;g.setTransform(d,0,0,d,0,0);draw()}
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];auto=false;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pit=Math.max(.15,Math.min(1.35,pit+(e.clientY-drag[1])*.008));drag=[e.clientX,e.clientY];draw()};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+document.getElementById('z').oninput=e=>{zoom=e.target.value/100;draw()};
+const P={antena:['Antena','Antena con conector dorado: envía y recibe la señal del nodo.'],bornera:['Bornera','Bornera azul con tornillos para conectar cables.'],chip:['Chips','Circuitos integrados de la placa.'],condensadores:['Condensadores','Ayudan a estabilizar la energía de la placa.'],cables:['Cables','Cableado trenzado entre la bornera y los conectores.']};
+for(const k in P){const b=document.createElement('button');b.textContent=P[k][0];b.setAttribute('aria-pressed','false');
+ b.onclick=()=>{sel=k;document.getElementById('info').textContent=P[k][1];for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);draw()};
+ document.getElementById('n').appendChild(b)}
+addEventListener('resize',size);size();
+(function gira(){if(auto){yaw+=.004;draw()}requestAnimationFrame(gira)})();
+</script>
+<section id="sim">
+<style>
+#abrir{background:var(--li);color:var(--bg);font-weight:700;width:100%;padding:12px;margin:12px 0}
+#caja{border:1px solid var(--li);border-radius:14px;padding:12px}
+#caja select{font:inherit;padding:4px}
+#esc{display:block;width:100%;height:auto;font:13px system-ui,sans-serif;fill:var(--tx);text-anchor:middle}
+</style>
+<button id="abrir">▶ Probar en un escenario simulado</button>
+<div id="caja" hidden>
+<label>Lugar <select id="lugar"><option>Casa</option><option>Tienda</option><option>Colegio</option></select></label>
+<label style="display:block;margin:8px 0"><input type="checkbox" id="nodo"> Conectar Chrono Mesh Node</label>
+<svg id="esc" viewBox="0 0 360 170" role="img" aria-label="Recorrido del video desde la cámara hasta tu celular">
+<path id="ruta" fill="none" stroke="var(--li)" stroke-width="3" stroke-dasharray="6 5"/>
+<g font-size="30"><text x="35" y="130">📷</text><text x="125" y="130">📶</text><text x="325" y="130">📱</text><text id="medio" x="225" y="45">☁️</text></g>
+<text x="35" y="155" id="t1">Cámara</text><text x="125" y="155">Router</text><text x="325" y="155">Tu celular</text><text x="225" y="68" id="t2">Nube de un tercero</text>
+<text id="chip" x="80" y="100" font-size="24"></text><text id="paq" font-size="22"></text>
+</svg>
+<button id="enviar">Enviar video</button> <button id="espiar">🕵️ ¿Qué ve un intruso en el camino?</button>
+<p id="sal" aria-live="polite">Envía el video con y sin el nodo, y compara.</p>
+<p><small>Simulación ilustrativa: no se conecta a tu red ni mide un equipo real.</small></p>
+</div>
+</section>
+<script>
+(function(){
+const $=i=>document.getElementById(i),con=()=>$('nodo').checked;let t0=0,vez=0;
+function pinta(){vez++;const n=con(),l=$('lugar').value;
+ $('ruta').setAttribute('d',n?'M35 110 L125 110 L225 110 L325 110':'M35 110 L125 110 L225 55 L325 110');
+ $('medio').textContent=n?'🔒':'☁️';$('medio').setAttribute('y',n?95:45);$('t2').textContent=n?'Túnel cifrado (VPN)':'Nube de un tercero';$('t2').setAttribute('y',n?140:68);
+ $('chip').textContent=n?'🛡️':'';$('t1').textContent='Cámara '+(l==='Casa'?'de casa':l==='Tienda'?'de la tienda':'del colegio');$('paq').textContent='';$('sal').textContent=n?'Nodo conectado. Envía el video.':'Sin nodo: el video pasa por el servidor de otro.'}
+function viaja(){const id=++vez,n=con(),pts=n?[[35,110],[125,110],[225,110],[325,110]]:[[35,110],[125,110],[225,55],[325,110]];t0=performance.now();
+ (function paso(now){if(id!==vez)return;const f=Math.min(2.999,Math.max(0,(now-t0)/700)),i=f|0,k=f-i,a=pts[i],b=pts[i+1];
+  $('paq').setAttribute('x',a[0]+(b[0]-a[0])*k);$('paq').setAttribute('y',a[1]+(b[1]-a[1])*k-14);$('paq').textContent=n&&f>.5?'🔐':'🎞️';
+  if(f<2.999)requestAnimationFrame(paso);else $('sal').textContent=n?'✅ Llegó por un túnel cifrado, sin pasar por la nube de un tercero. Pide tu nodo más abajo.':'Llegó, pero una copia pasó por un servidor que tú no controlas.'})(t0)}
+$('abrir').onclick=()=>{$('caja').hidden=!$('caja').hidden;pinta()};
+$('nodo').onchange=$('lugar').onchange=pinta;$('enviar').onclick=viaja;
+$('espiar').onclick=()=>{$('sal').textContent=con()?'🕵️ Ve datos cifrados: #9$x%&@ q7!. Sin la llave no puede leer el video.':'🕵️ Quien administre o vulnere ese servidor podría llegar a ver tu video.'};
+})();
+</script>
+<section id="juego">
+<style>
+#juego button,#juego a{display:inline-block;margin:4px 6px 4px 0}
+#juego a{background:var(--li);color:var(--bg);border-radius:20px;padding:8px 16px;text-decoration:none;font-weight:700}
+</style>
+<h2>Aprende y gana las 5 estrellas</h2>
+<p id="pts" aria-live="polite">⭐ 0 de 5. Toca una parte del nodo.</p>
+<p id="q"></p><div id="ops"></div><p id="res" aria-live="polite"></p>
+<h2>Lleva Chrono Mesh Node contigo</h2>
+<p>Precio del equipo: 169.000 COP por unidad.</p>
+<a href="mailto:danimartinezyvch777@gmail.com?subject=Quiero%20un%20Chrono%20Mesh%20Node">Solicitar compra</a>
+<a href="mailto:danimartinezyvch777@gmail.com?subject=Colegio%20o%20universidad%3A%20Chrono%20Mesh%20Node&body=Instituci%C3%B3n%3A%0ACiudad%3A%0ACantidad%20de%20equipos%3A">Soy colegio o universidad</a>
+<a href="mailto:danimartinezyvch777@gmail.com?subject=Quiero%20invertir%20en%20CSN">Quiero invertir</a>
+</section>
+<script>
+(function(){
+const Q=[['antena','¿Qué hace la antena?',['Envía y recibe señal','Guarda fotos'],0,'Convierte señales eléctricas en ondas de radio, y al revés.'],
+['bornera','¿Para qué sirven los tornillos de la bornera?',['Para adornar','Para sujetar bien los cables'],1,'Una bornera une cables sin necesidad de soldar.'],
+['chip','En una VPN, ¿cómo viajan los datos?',['Cifrados','A la vista de cualquiera'],0,'Cifrar es convertir el mensaje en algo ilegible sin la llave.'],
+['condensadores','¿Qué guarda un condensador?',['Canciones','Carga eléctrica'],1,'Suelta energía cuando hay caídas pequeñas de voltaje.'],
+['cables','¿Por qué se trenzan algunos cables?',['Para reducir interferencias','Para que pesen más'],0,'El trenzado ayuda a cancelar el ruido eléctrico.']];
+const ok=new Set(),$=i=>document.getElementById(i);
+[...$('n').children].forEach((b,i)=>b.addEventListener('click',()=>{
+ const[k,preg,ops,bien,dato]=Q[i];auto=false;$('q').textContent=preg;$('res').textContent='';$('ops').textContent='';
+ ops.forEach((t,j)=>{const o=document.createElement('button');o.textContent=t;o.onclick=()=>{
+  if(j!==bien){$('res').textContent='Casi. Intenta otra vez.';return}
+  ok.add(k);$('res').textContent='✅ '+dato;
+  $('pts').textContent=ok.size===5?'🏆 ¡5 de 5! Ya conoces el nodo. Pide el tuyo aquí abajo.':'⭐ '+ok.size+' de 5. Toca otra parte.'};$('ops').appendChild(o)})}));
+const base=draw;
+const punto=(v,col,r)=>{const p=proj(v);g.fillStyle=col;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill();return p};
+draw=function(){base();if(!sel)return;const t=performance.now()/1000;g.lineWidth=2;
+ if(sel==='antena'){const p=proj([.4,3.9,0]);for(let i=0;i<3;i++){const f=(t*.7+i/3)%1;g.strokeStyle='rgba(34,211,238,'+(1-f)+')';g.beginPath();g.arc(p[0],p[1],8+f*W*.3,0,7);g.stroke()}}
+ if(sel==='bornera')for(let i=0;i<4;i++)if((t*4|0)%4===i)punto([-2.24+i*.36,.9,.9],'#ffd43b',7);
+ if(sel==='chip'){const p=proj([-.7,1+Math.sin(t*2)*.1,-.4]);g.fillStyle='#ffd43b';g.font='bold 14px monospace';g.textAlign='center';g.fillText((t%3<1.5)?'HOLA':'#9$x%',p[0],p[1])}
+ if(sel==='condensadores'){const f=(t*.6)%1;for(const q of[[-2.5,.2],[-1.9,-1],[-1,-1.4]])punto([q[0],.85+f*.5,q[1]],'rgba(255,212,59,'+(1-f)+')',4+f*5)}
+ if(sel==='cables')for(let i=0;i<L.length;i+=6){const s=L[(i+(t*18|0))%L.length];punto(s.p[0],'#ffd43b',3.5)}
+};
+(function anima(){if(sel&&!document.hidden)draw();requestAnimationFrame(anima)})();
+})();
+</script>
+<script id="toque">
+(function(){
+const T={antena:['#22d3ee',[660,880,1320]],bornera:['#ff8a00',[220,220]],chip:['#b14cff',[990,740,1180]],condensadores:['#ffd43b',[200,400,800]],cables:['#ff3d7f',[520,390]],placa:['#39ff88',[330,440]],conectores:['#ffffff',[600,600]]};
+let ac=null,luz='',hasta=0,ini=null;
+function suena(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+ T[k][1].forEach((f,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;v.gain.setValueAtTime(.18,t);v.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(v);v.connect(ac.destination);o.start(t);o.stop(t+.16)})}catch(e){}}
+function enciende(k){luz=k;hasta=performance.now()+1500;suena(k);draw();setTimeout(draw,1550)}
+const base=draw;
+draw=function(){base();if(!luz||performance.now()>hasta)return;
+ g.save();g.globalAlpha=.55;g.fillStyle=g.strokeStyle=T[luz][0];
+ for(const o of[...F,...L]){if(o.part!==luz)continue;const q=o.p.map(proj);g.beginPath();q.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));
+  if(q.length===2){g.lineWidth=q[0][3]*.18;g.stroke()}else{g.closePath();g.fill()}}
+ g.restore()};
+const claves=['antena','bornera','chip','condensadores','cables'],btn=[...document.getElementById('n').children];
+btn.forEach((b,i)=>b.addEventListener('click',()=>enciende(claves[i])));
+function dentro(q,x,y){let s=false;for(let i=0,j=q.length-1;i<q.length;j=i++){const a=q[i],b=q[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])s=!s}return s}
+function parte(x,y){let m=null,z=-1e9,p=false;
+ for(const o of F){const q=o.p.map(proj);if(!dentro(q,x,y))continue;if(o.base){p=true;continue}const d=q.reduce((a,v)=>a+v[2],0)/q.length;if(d>z){z=d;m=o.part}}
+ if(m)return m;
+ for(const o of L){const q=o.p.map(proj);if(Math.hypot((q[0][0]+q[1][0])/2-x,(q[0][1]+q[1][1])/2-y)<14)return'cables'}
+ return p?'placa':null}
+c.addEventListener('pointerdown',e=>ini=[e.clientX,e.clientY]);
+c.addEventListener('pointerup',e=>{if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>8)return;
+ const k=parte(e.offsetX,e.offsetY);if(!k)return;const i=claves.indexOf(k);
+ if(i>=0)btn[i].click();else{enciende(k);document.getElementById('info').textContent=k==='placa'?'Placa: sostiene y conecta todos los componentes.':'Conectores: puntos para enchufar cables.'}});
+})();
+</script>
+</body>
+</html>
